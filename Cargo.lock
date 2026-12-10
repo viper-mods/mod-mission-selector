@@ -10,20 +10,20 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "viper"
-version = "0.2.21"
-source = "git+https://github.com/viper-community/viper?rev=5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec#5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec"
+version = "0.2.25-beta.2"
+source = "git+https://github.com/viper-community/viper?rev=9d713180032fe0e8c0526cc70cae094373c81bb5#9d713180032fe0e8c0526cc70cae094373c81bb5"
 dependencies = [
  "viper-rt",
 ]
 
 [[package]]
 name = "viper-layout"
-version = "0.2.21"
-source = "git+https://github.com/viper-community/viper?rev=5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec#5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec"
+version = "0.2.25-beta.2"
+source = "git+https://github.com/viper-community/viper?rev=9d713180032fe0e8c0526cc70cae094373c81bb5#9d713180032fe0e8c0526cc70cae094373c81bb5"
 
 [[package]]
 name = "viper-mission-selector"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "viper",
  "viper-rt",
@@ -31,8 +31,8 @@ dependencies = [
 
 [[package]]
 name = "viper-rt"
-version = "0.2.21"
-source = "git+https://github.com/viper-community/viper?rev=5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec#5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec"
+version = "0.2.25-beta.2"
+source = "git+https://github.com/viper-community/viper?rev=9d713180032fe0e8c0526cc70cae094373c81bb5#9d713180032fe0e8c0526cc70cae094373c81bb5"
 dependencies = [
  "libm",
  "viper-layout",
