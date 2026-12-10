@@ -1,0 +1,7 @@
+# What the VIper marketplace needs to know about this mod. The version is the one in Cargo.toml.
+id = "mission-selector"
+dll = "viper_mission_selector.dll"
+name = "Mission Selector"
+description = "Jump straight to active mission markers, teleport to story chapter hubs, launch or replay story mission scripts, and skip/abort stuck missions. v0.1.1 fixes a 0xC0000005 crash in BlipMgr scanning by reading blip coordinates directly without calling HUD::DOES_BLIP_EXIST."
+license = "GPL-3.0-or-later"
+abi = 2

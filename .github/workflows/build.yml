@@ -1,0 +1,19 @@
+# Builds this mod with the VIper reusable workflow (pinned by commit) and, on main, attests the
+# DLL. Do not edit: the marketplace publishes only releases whose .github/ matches the template
+# byte for byte, and changes here need a review from the VIper maintainers (CODEOWNERS).
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  build:
+    uses: viper-community/viper/.github/workflows/build-mod.yml@e6ac0ebb77d3ea28f64c2e4d4a342ee9b237bac7
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write

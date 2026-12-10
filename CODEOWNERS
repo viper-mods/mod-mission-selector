@@ -1,0 +1,3 @@
+# The build setup is owned by the VIper maintainers; everything else by the mod's maintainers.
+/.github/ @viper-mods/maintainers
+/CODEOWNERS @viper-mods/maintainers

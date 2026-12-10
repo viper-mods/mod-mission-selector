@@ -1,0 +1,13 @@
+# Every VIper mod builds like this: a freestanding Windows DLL with no entry point and no default
+# libraries (the runtime reaches the OS through the game's own imports), with relocations so the
+# patcher can rebase it into the game image.
+[build]
+target = "x86_64-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"
+rustflags = [
+  "-C", "link-arg=/NOENTRY",
+  "-C", "link-arg=/NODEFAULTLIB",
+  "-C", "link-arg=/DYNAMICBASE",
+]

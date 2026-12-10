@@ -1,0 +1,28 @@
+[package]
+name = "viper-mission-selector"
+description = "One-click teleport to nearest active mission blip, browse all active mission/map blips, browse & launch/replay story chapters and mission scripts, and manage active mission status/skip/abort helpers."
+version = "0.1.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[lib]
+name = "viper_mission_selector"
+crate-type = ["cdylib"]
+
+[dependencies]
+viper = { git = "https://github.com/viper-community/viper", rev = "5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec" }
+viper-rt = { git = "https://github.com/viper-community/viper", rev = "5b7217a2b0ff63ae8fddbaade1e9dc562175b8ec" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true
