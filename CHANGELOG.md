@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.7
+
+- **Fixed: double presses in mod menus.** With several mods installed, one tap of an arrow key,
+  Enter, the D-pad or A / Cross could count twice (moving two rows, or selecting and then closing
+  the menu). Built on VIper 08494111, which stops the controller copy that older mods needed from
+  being read a second time; one updated mod with a menu fixes it for every mod menu.
+
 ## v0.1.6
 
 - **New controller chord: View + D-pad down** (hold it, 600 ms) opens the mod menus, instead of L3 + R3, which also is the game's focus mode. Change it with `pad_menu_chord` under `[viper]` in this mod's settings (for example `"L3+R3"` for the old one), and `pad_menu_hold_ms` for the hold time. Every mod uses the same chord. Arrow keys and controller buttons count once in menus. New: `game_language` under `[viper]` runs the game in any of its 13 languages, Japanese included (VIper 3b3fe10f).
