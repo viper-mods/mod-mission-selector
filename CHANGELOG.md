@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.8
+
+- **Fixed: `0xC0000005` crash when scanning the blip pool.** GTA VI's blip pool reserves virtual
+  address space for its full capacity and commits 64 KiB pages on demand; scanning slots past the
+  committed boundary (e.g. `offset = 0xfff0` reading `blip::ID` at `+0x140`) previously read into
+  an adjacent `MEM_RESERVE` page. Every pool header and candidate slot span `[ptr, ptr + stride)`
+  is now verified committed and readable via `VirtualQueryEx` before reading, skipping uncommitted
+  and guarded/inaccessible regions cleanly.
+
 ## v0.1.7
 
 - **Fixed: double presses in mod menus.** With several mods installed, one tap of an arrow key,

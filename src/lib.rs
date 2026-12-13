@@ -1,4 +1,4 @@
-//! Mission Selector (`mission-selector` v0.1.0):
+//! Mission Selector (`mission-selector`):
 //!
 //! - **One-click Teleport to Nearest Active Mission Blip** (plus a full list of all active
 //!   mission/objective blips and all live map blips sorted by distance).
@@ -13,7 +13,8 @@
 //! - **In-game menu**: default `F10`, rebindable in `mods/viper_mission_selector.toml`
 //!   (`[keys] menu = "..."`) or VIper's Key Bindings tab.
 
-#![no_std]
+#![cfg_attr(not(test), no_std)]
+#![cfg_attr(test, allow(dead_code))]
 
 extern crate alloc;
 
@@ -36,6 +37,7 @@ use viper::{
 use blips::ActiveBlip;
 use missions::{ChapterEntry, LaunchedScript, RunningScriptInfo, STORY_CHAPTERS};
 
+#[cfg(not(test))]
 viper::register!(register);
 
 const STORE_ALWAYS_SKIP_CP: &str = "mission_selector.always_skip_checkpoint";
@@ -697,7 +699,10 @@ fn register(m: &mut Mod) {
         if on {
             sync_skip_cp_timer(g, &s_start);
         }
-        viper::log!("mission-selector v0.1.0 ready (menu: F10, always_skip_checkpoint={on})");
+        viper::log!(
+            "mission-selector v{} ready (menu: F10, always_skip_checkpoint={on})",
+            env!("CARGO_PKG_VERSION")
+        );
         Ok(())
     });
 
