@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.9
+
+- **New: Automatic Pre-Replay Save Backup & Clean Restore.** Before launching or replaying a story chapter or mission script, Mission Selector now automatically snapshots your live GTA VI save slots and current player checkpoint into `mods/mission-selector/backups/` using atomic writes and CRC32 checksums (rotating safely to keep the last 5 backups).
+- **New: `Restore Pre-Replay Save` & Post-Replay Reminder.** Added a one-click **Restore Pre-Replay Save** action in the main menu, a full **Save Backups & Restore** submenu (manual backup, restore latest or any specific backup, toggleable Auto-Backup and Post-Replay Restore Reminder), an optional `restore_pre_replay_save` keybind, and `mission_backup` / `mission_restore` console commands.
+- **New: Checkpoints & Mid-Mission Stage Jump.** Added a dedicated submenu exposing verified-safe checkpoint/stage controls (enable Skip Checkpoint `(X)`, pass active mission, restart active mission with auto-backup, jump directly to live mission objective markers, and save/jump to mid-mission position bookmarks).
+
 ## v0.1.8
 
 - **Fixed: `0xC0000005` crash when scanning the blip pool.** GTA VI's blip pool reserves virtual

@@ -6,12 +6,9 @@ use viper::{Game, Vec3};
 
 pub mod hash {
     // HUD / MAP
-    pub const DOES_BLIP_EXIST: u64 = 0xBF7F_4C4E_327D_05E8;
-    pub const GET_BLIP_COORDS: u64 = 0x6842_59FC_DFE3_CE68;
     pub const IS_WAYPOINT_ACTIVE: u64 = 0x3954_A11B_DFD4_E440;
     pub const SET_WAYPOINT_OFF: u64 = 0xFDF2_CBC6_0573_BE17;
     pub const GET_WAYPOINT_COORDS: u64 = 0x3C08_78C4_D64C_F2F8;
-    pub const IS_BLIP_ATTACHED_TO_ANY_ENTITY: u64 = 0x7072_A1E1_1609_8987;
 
     // SCRIPT / SYSTEM
     pub const DOES_SCRIPT_WITH_NAME_HASH_EXIST: u64 = 0x609D_7D7B_5CB1_768B;
@@ -26,30 +23,6 @@ pub mod hash {
     // MISC / UILOG
     pub const SET_MISSION_FLAG: u64 = 0xA57D_0A7C_46C5_70F5;
     pub const UILOG_CLEAR_CACHED_OBJECTIVE: u64 = 0xD884_BE07_200F_2BE8;
-}
-
-pub fn does_blip_exist(g: &Game<'_>, blip_id: u32) -> bool {
-    let mut a = Args::new();
-    a.u32(blip_id);
-    // SAFETY: `HUD::DOES_BLIP_EXIST(Blip) -> BOOL`.
-    unsafe { g.call_by_hash(hash::DOES_BLIP_EXIST, &a, 1) }
-        .is_some_and(|r| r.bool())
-}
-
-pub fn get_blip_coords(g: &Game<'_>, blip_id: u32) -> Option<Vec3> {
-    let mut a = Args::new();
-    a.u32(blip_id);
-    // SAFETY: `HUD::GET_BLIP_COORDS(Blip) -> Vector3` (2 result slots).
-    let v = unsafe { g.call_by_hash(hash::GET_BLIP_COORDS, &a, 2) }?.vec3();
-    (v.x.is_finite() && v.y.is_finite() && v.z.is_finite()).then_some(v)
-}
-
-pub fn is_blip_attached_to_entity(g: &Game<'_>, blip_id: u32) -> bool {
-    let mut a = Args::new();
-    a.u32(blip_id);
-    // SAFETY: `MAP::_IS_BLIP_ATTACHED_TO_ANY_ENTITY(Blip) -> BOOL`.
-    unsafe { g.call_by_hash(hash::IS_BLIP_ATTACHED_TO_ANY_ENTITY, &a, 1) }
-        .is_some_and(|r| r.bool())
 }
 
 pub fn is_waypoint_active(g: &Game<'_>) -> bool {
